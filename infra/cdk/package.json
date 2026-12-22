@@ -6,9 +6,12 @@
   "scripts": {
     "cdk": "node --env-file=../../.env ../../node_modules/aws-cdk/bin/cdk",
     "bootstrap": "npm run cdk -- bootstrap",
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "env:sync": "tsx --env-file=../../.env scripts/sync-env.ts",
+    "test": "tsx --test \"tests/**/*.test.ts\""
   },
   "devDependencies": {
+    "@aws-sdk/client-cloudformation": "^3.1195.0",
     "aws-cdk": "^2.1151.0"
   },
   "dependencies": {

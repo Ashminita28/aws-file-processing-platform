@@ -3,7 +3,6 @@ import { AttributeType, BillingMode, ProjectionType, Table } from "aws-cdk-lib/a
 import { Construct } from "constructs";
 import { JOBS_TABLE } from "@fpp/shared";
 
-
 export class JobsTable extends Construct {
   readonly table: Table;
 

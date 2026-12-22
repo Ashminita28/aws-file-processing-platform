@@ -18,7 +18,10 @@
     "aws": "docker compose -f infra/local/docker-compose.yml run --rm cli",
     "cdk": "npm run cdk --workspace @fpp/cdk --",
     "cdk:bootstrap": "npm run bootstrap --workspace @fpp/cdk",
-    "typecheck": "npm run typecheck --workspaces --if-present"
+    "env:sync": "npm run env:sync --workspace @fpp/cdk",
+    "dev:api": "npm run dev --workspace @fpp/api",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",

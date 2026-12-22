@@ -1,11 +1,10 @@
 import { CfnOutput, Stack, type StackProps } from "aws-cdk-lib";
-import type { Bucket } from "aws-cdk-lib/aws-s3";
 import type { Table } from "aws-cdk-lib/aws-dynamodb";
+import type { Bucket } from "aws-cdk-lib/aws-s3";
 import type { Construct } from "constructs";
-import { OUTPUT_NAMES } from "../constants/stacks.js";
-import { FileBuckets } from "../constructs/file-buckets.js";
-import { JobsTable } from "../constructs/jobs-table.js";
-
+import { OUTPUT_NAMES } from "../constants/stack.constants.js";
+import { FileBuckets } from "../constructs/file-buckets.construct.js";
+import { JobsTable } from "../constructs/jobs-table.construct.js";
 
 export class DataStack extends Stack {
   readonly uploadsBucket: Bucket;
