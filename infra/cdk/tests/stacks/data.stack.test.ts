@@ -36,4 +36,18 @@ describe("DataStack", () => {
       TimeToLiveSpecification: { AttributeName: "expiresAt", Enabled: true },
     });
   });
+
+  it("sends a job to the dead-letter queue after three failed receives", () => {
+    const dlq = template.findResources("AWS::SQS::Queue", { Properties: { MessageRetentionPeriod: 1209600 } });
+    const [dlqId] = Object.keys(dlq);
+    template.hasResourceProperties("AWS::SQS::Queue", {
+      VisibilityTimeout: 60,
+      RedrivePolicy: { deadLetterTargetArn: { "Fn::GetAtt": [dlqId, "Arn"] }, maxReceiveCount: 3 },
+    });
+  });
+
+  it("removes both queues on destroy", () => {
+    template.resourceCountIs("AWS::SQS::Queue", 2);
+    template.allResources("AWS::SQS::Queue", { DeletionPolicy: "Delete" });
+  });
 });

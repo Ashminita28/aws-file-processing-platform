@@ -12,7 +12,8 @@
   },
   "devDependencies": {
     "@aws-sdk/client-cloudformation": "^3.1195.0",
-    "aws-cdk": "^2.1151.0"
+    "aws-cdk": "^2.1151.0",
+    "esbuild": "^0.28.2"
   },
   "dependencies": {
     "@fpp/shared": "*",

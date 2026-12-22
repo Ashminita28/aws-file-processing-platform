@@ -10,6 +10,7 @@ services:
       FLOCI_SERVICES_CLOUDFORMATION_ALLOW_STUB_UNSUPPORTED_RESOURCE_TYPES: "false"
       FLOCI_TLS_ENABLED: "true"
       FLOCI_AUTH_VALIDATE_SIGNATURES: "true"
+      FLOCI_HOSTNAME: aws
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - floci-data:/app/data
