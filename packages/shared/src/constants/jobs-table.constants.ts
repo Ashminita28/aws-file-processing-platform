@@ -1,4 +1,3 @@
-
 export const JOBS_TABLE = {
   partitionKey: "PK",
   ttlAttribute: "expiresAt",
@@ -9,8 +8,6 @@ export const JOBS_TABLE = {
   },
 } as const;
 
-
 export const JOB_KEY_PREFIX = "FILE#";
-
 
 export const RECENT_JOBS_PARTITION = "FILES";
