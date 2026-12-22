@@ -1,0 +1,28 @@
+{
+  "name": "aws-file-processing-platform",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "infra/cdk"
+  ],
+  "scripts": {
+    "local:up": "docker compose -f infra/local/docker-compose.yml up -d --wait",
+    "local:down": "docker compose -f infra/local/docker-compose.yml down",
+    "local:logs": "docker compose -f infra/local/docker-compose.yml logs -f",
+    "aws": "docker compose -f infra/local/docker-compose.yml run --rm cli",
+    "cdk": "npm run cdk --workspace @fpp/cdk --",
+    "cdk:bootstrap": "npm run bootstrap --workspace @fpp/cdk",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}
