@@ -1,0 +1,18 @@
+{
+  "name": "@fpp/cdk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "cdk": "node --env-file=../../.env ../../node_modules/aws-cdk/bin/cdk",
+    "bootstrap": "npm run cdk -- bootstrap",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "aws-cdk": "^2.1151.0"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.279.0",
+    "constructs": "^10.8.1"
+  }
+}
