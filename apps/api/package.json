@@ -10,6 +10,7 @@
     "test": "tsx --test \"tests/**/*.test.ts\""
   },
   "dependencies": {
+    "@fpp/shared": "*",
     "@aws-sdk/client-s3": "^3.1195.0",
     "@aws-sdk/s3-request-presigner": "^3.1195.0",
     "fastify": "^5.12.10",

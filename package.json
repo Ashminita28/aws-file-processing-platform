@@ -20,6 +20,8 @@
     "cdk:bootstrap": "npm run bootstrap --workspace @fpp/cdk",
     "env:sync": "npm run env:sync --workspace @fpp/cdk",
     "dev:api": "npm run dev --workspace @fpp/api",
+    "dev:worker": "npm run dev --workspace @fpp/worker",
+    "send-job": "npm run send-job --workspace @fpp/worker --",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present"
   },
