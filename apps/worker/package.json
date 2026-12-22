@@ -2,5 +2,20 @@
   "name": "@fpp/worker",
   "version": "0.1.0",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file=../../.env src/index.ts",
+    "start": "tsx src/index.ts",
+    "send-job": "tsx --env-file=../../.env scripts/send-job-message.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "tsx --test \"tests/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@fpp/shared": "*",
+    "@aws-sdk/client-s3": "^3.1195.0",
+    "@aws-sdk/client-sqs": "^3.1195.0",
+    "pdf-lib": "^1.17.1",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  }
 }
