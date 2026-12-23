@@ -15,18 +15,24 @@
     "local:up": "docker compose -f infra/local/docker-compose.yml up -d --wait",
     "local:down": "docker compose -f infra/local/docker-compose.yml down",
     "local:logs": "docker compose -f infra/local/docker-compose.yml logs -f",
+    "app:up": "docker compose -f infra/local/docker-compose.yml --profile app up -d --build --wait",
+    "app:down": "docker compose -f infra/local/docker-compose.yml --profile app down",
+    "app:logs": "docker compose -f infra/local/docker-compose.yml --profile app logs -f api worker web",
     "aws": "docker compose -f infra/local/docker-compose.yml run --rm cli",
     "cdk": "npm run cdk --workspace @fpp/cdk --",
     "cdk:bootstrap": "npm run bootstrap --workspace @fpp/cdk",
     "env:sync": "npm run env:sync --workspace @fpp/cdk",
     "dev:api": "npm run dev --workspace @fpp/api",
     "dev:worker": "npm run dev --workspace @fpp/worker",
+    "dev:web": "npm run dev --workspace @fpp/web",
     "send-job": "npm run send-job --workspace @fpp/worker --",
+    "fixtures": "npm run fixtures --workspace @fpp/worker",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
+    "esbuild": "^0.28.2",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2"
   }
