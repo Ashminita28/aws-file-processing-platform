@@ -12,6 +12,8 @@ services:
       FLOCI_AUTH_VALIDATE_SIGNATURES: "true"
       FLOCI_HOSTNAME: aws
       FLOCI_SERVICES_IAM_ENFORCEMENT_ENABLED: "true"
+      # Docker Desktop cannot resolve *.localhost registry names, so ECR uses localhost:4566/<account>/<region>/<repo>
+      FLOCI_SERVICES_ECR_URI_STYLE: path
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - floci-data:/app/data

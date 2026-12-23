@@ -15,6 +15,7 @@ npm run local:up        # start Floci
 npm run cdk:bootstrap   # once per fresh Floci volume
 npm run cdk -- deploy --all
 npm run env:sync        # copy bucket, table and queue names into .env (after every deploy)
+npm run images:push     # build the API and worker images and push them to ECR, tagged with the commit SHA
 npm run app:up          # API, worker and dashboard in Docker: http://localhost:5173
 npm run app:down        # stop them
 npm test                # unit tests

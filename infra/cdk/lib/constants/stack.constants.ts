@@ -3,6 +3,8 @@ export const PROJECT_PREFIX = "Fpp";
 export const STACK_NAMES = {
   data: `${PROJECT_PREFIX}DataStack`,
   processing: `${PROJECT_PREFIX}ProcessingStack`,
+  ecr: `${PROJECT_PREFIX}EcrStack`,
+  network: `${PROJECT_PREFIX}NetworkStack`,
 } as const;
 
 export const OUTPUT_NAMES = {
@@ -13,6 +15,9 @@ export const OUTPUT_NAMES = {
   jobDeadLetterQueueUrl: "JobDeadLetterQueueUrl",
   validatorFunction: "ValidatorFunctionName",
   validatorLogGroup: "ValidatorLogGroupName",
+  apiRepositoryUri: "ApiRepositoryUri",
+  workerRepositoryUri: "WorkerRepositoryUri",
+  vpcId: "VpcId",
 } as const;
 
 export const OUTPUT_ENV_VARS: Readonly<Record<string, string>> = {
