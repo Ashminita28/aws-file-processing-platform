@@ -13,13 +13,17 @@ npm install
 cp .env.example .env
 npm run local:up        # start Floci
 npm run cdk:bootstrap   # once per fresh Floci volume
-npm run cdk -- deploy FppDataStack
-npm run env:sync        # copy bucket and table names into .env (after every deploy)
-npm run dev:api         # API on http://localhost:3000
+npm run cdk -- deploy --all
+npm run env:sync        # copy bucket, table and queue names into .env (after every deploy)
+npm run app:up          # API, worker and dashboard in Docker: http://localhost:5173
+npm run app:down        # stop them
 npm test                # unit tests
+npm run fixtures        # recreate the test files in fixtures/
 npm run aws -- s3 ls    # AWS CLI against Floci
 npm run local:down      # stop Floci, keep its data
 ```
+
+To work on the code instead, run `npm run dev:api`, `npm run dev:worker` and `npm run dev:web` in three terminals. The dashboard is then on http://localhost:5173 and sends `/api` to the API on port 3000.
 
 ## Structure
 
@@ -28,7 +32,11 @@ apps/api, worker, validator, web   Applications
 packages/shared                    Code used by more than one app
 infra/cdk                          CDK app: bin/, lib/, scripts/, tests/
 infra/local                        Docker Compose
+scripts                            Build scripts shared by the apps
+fixtures                           Test files for manual checks
 ```
+
+Each app with a container has its `Dockerfile` in its own folder; the dashboard's nginx config is in `apps/web/docker/`.
 
 Each package keeps source in `src/` (`lib/` for CDK) and tests in `tests/`, mirroring the source path.
 
@@ -45,6 +53,7 @@ Each package keeps source in `src/` (`lib/` for CDK) and tests in `tests/`, mirr
 | `repositories/` | Database access |
 | `env/` | Loads and validates the environment at startup |
 | `routes/` | HTTP endpoints (API) |
+| `processors/` | One file type's processing (worker) |
 | `plugins/` | Fastify plugins (API) |
 | `constructs/`, `stacks/` | CDK building blocks and stacks |
 | `components/`, `hooks/` | React UI (web) |
@@ -67,6 +76,9 @@ Each package keeps source in `src/` (`lib/` for CDK) and tests in `tests/`, mirr
 | `plugins/` | `error-handler.plugin.ts` |
 | `constructs/` | `jobs-table.construct.ts` |
 | `stacks/` | `data.stack.ts` |
+| `processors/` | `image.processor.ts` |
+| `components/` | `job-table.component.tsx` |
+| `hooks/` | `use-jobs.hook.ts` |
 | `tests/` | `utils/key.utils.test.ts` |
 | `tests/fixtures/` | `job.fixtures.ts` |
 
