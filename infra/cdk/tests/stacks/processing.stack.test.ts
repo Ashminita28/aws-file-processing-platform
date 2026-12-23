@@ -4,6 +4,7 @@ import { App } from "aws-cdk-lib";
 import { Match, Template } from "aws-cdk-lib/assertions";
 import { DataStack } from "../../lib/stacks/data.stack.js";
 import { ProcessingStack } from "../../lib/stacks/processing.stack.js";
+import { getPolicyStatements, toActions, toResourceStrings } from "../utils/iam-template.utils.js";
 
 const env = { account: "000000000000", region: "us-east-1" };
 const app = new App();
@@ -16,11 +17,9 @@ const template = Template.fromStack(
     jobQueue: data.jobQueue,
   }),
 );
+const statements = getPolicyStatements(template);
 
-const statementsWith = (action: string) =>
-  Object.values(template.findResources("AWS::IAM::Policy"))
-    .flatMap((policy) => policy.Properties.PolicyDocument.Statement)
-    .filter((statement) => [statement.Action].flat().includes(action));
+const EXPLAINED_RESOURCE_WILDCARDS = [{ pattern: /"\/uploads\/\*"/, reason: "objects under the uploads/ prefix" }];
 
 describe("ProcessingStack", () => {
   it("runs the validator on Node.js 22 with an explicit timeout", () => {
@@ -50,21 +49,38 @@ describe("ProcessingStack", () => {
       Targets: [Match.objectLike({ RetryPolicy: { MaximumRetryAttempts: 2, MaximumEventAgeInSeconds: 3600 } })],
     });
   });
+});
 
-  it("grants only the DynamoDB actions the validator uses", () => {
-    const [statement] = statementsWith("dynamodb:GetItem");
-    assert.deepEqual([statement.Action].flat().sort(), ["dynamodb:GetItem", "dynamodb:UpdateItem"]);
+describe("ProcessingStack permissions", () => {
+  it("grants exactly the actions the validator uses", () => {
+    const actions = statements.flatMap(toActions).sort();
+    assert.deepEqual(actions, [
+      "dynamodb:GetItem",
+      "dynamodb:UpdateItem",
+      "logs:CreateLogStream",
+      "logs:PutLogEvents",
+      "s3:GetObject",
+      "sqs:SendMessage",
+    ]);
   });
 
-  it("limits S3 reads to the uploads prefix", () => {
-    const [statement] = statementsWith("s3:GetObject*");
-    const resources = JSON.stringify(statement.Resource);
-    assert.match(resources, /\/uploads\/\*/);
-    assert.doesNotMatch(resources, /s3:PutObject/);
+  it("has no wildcard actions", () => {
+    for (const action of statements.flatMap(toActions)) assert.doesNotMatch(action, /\*/, action);
   });
 
-  it("lets the validator send to the job queue but not read from it", () => {
-    assert.equal(statementsWith("sqs:SendMessage").length, 1);
-    assert.equal(statementsWith("sqs:ReceiveMessage").length, 0);
+  it("has no wildcard resources except the explained ones", () => {
+    for (const resource of statements.flatMap(toResourceStrings)) {
+      if (resource === '"*"') assert.fail("A statement applies to every resource");
+      if (!resource.includes("*")) continue;
+      assert.ok(
+        EXPLAINED_RESOURCE_WILDCARDS.some(({ pattern }) => pattern.test(resource)),
+        `Unexplained wildcard resource: ${resource}`,
+      );
+    }
+  });
+
+  it("only allows statements, never denies or widens through managed policies", () => {
+    for (const statement of statements) assert.equal(statement.Effect, "Allow");
+    template.allResourcesProperties("AWS::IAM::Role", { ManagedPolicyArns: Match.absent() });
   });
 });

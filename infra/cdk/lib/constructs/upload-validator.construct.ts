@@ -1,10 +1,12 @@
 import { Rule } from "aws-cdk-lib/aws-events";
 import { LambdaFunction } from "aws-cdk-lib/aws-events-targets";
+import { PolicyStatement, Role, ServicePrincipal } from "aws-cdk-lib/aws-iam";
 import { NodejsFunction } from "aws-cdk-lib/aws-lambda-nodejs";
 import { LogGroup } from "aws-cdk-lib/aws-logs";
 import { Construct } from "constructs";
 import { UPLOADS_PREFIX } from "@fpp/shared";
 import { OBJECT_CREATED_DETAIL_TYPE, S3_EVENT_SOURCE } from "../constants/event.constants.js";
+import { LAMBDA_SERVICE_PRINCIPAL, VALIDATOR_ACTIONS } from "../constants/iam.constants.js";
 import { REPO_ROOT, ROOT_LOCK_FILE, VALIDATOR_ENTRY } from "../constants/path.constants.js";
 import {
   VALIDATOR_ARCHITECTURE,
@@ -24,6 +26,7 @@ import type { ValidatorResources } from "../types/processing.types.js";
 
 export class UploadValidator extends Construct {
   readonly function: NodejsFunction;
+  readonly role: Role;
   readonly rule: Rule;
 
   constructor(scope: Construct, id: string, { uploadsBucket, jobsTable, jobQueue }: ValidatorResources) {
@@ -34,7 +37,25 @@ export class UploadValidator extends Construct {
       removalPolicy: VALIDATOR_LOG_REMOVAL_POLICY,
     });
 
+    this.role = new Role(this, "Role", { assumedBy: new ServicePrincipal(LAMBDA_SERVICE_PRINCIPAL) });
+    this.role.addToPolicy(
+      new PolicyStatement({ actions: [...VALIDATOR_ACTIONS.writeLogs], resources: [logGroup.logGroupArn] }),
+    );
+    this.role.addToPolicy(
+      new PolicyStatement({
+        actions: [...VALIDATOR_ACTIONS.readUpload],
+        resources: [uploadsBucket.arnForObjects(`${UPLOADS_PREFIX}*`)],
+      }),
+    );
+    this.role.addToPolicy(
+      new PolicyStatement({ actions: [...VALIDATOR_ACTIONS.readAndUpdateJob], resources: [jobsTable.tableArn] }),
+    );
+    this.role.addToPolicy(
+      new PolicyStatement({ actions: [...VALIDATOR_ACTIONS.sendJob], resources: [jobQueue.queueArn] }),
+    );
+
     this.function = new NodejsFunction(this, "Function", {
+      role: this.role,
       entry: VALIDATOR_ENTRY,
       handler: VALIDATOR_HANDLER,
       projectRoot: REPO_ROOT,
@@ -52,10 +73,6 @@ export class UploadValidator extends Construct {
         NODE_OPTIONS: VALIDATOR_NODE_OPTIONS,
       },
     });
-
-    uploadsBucket.grantRead(this.function, `${UPLOADS_PREFIX}*`);
-    jobsTable.grant(this.function, "dynamodb:GetItem", "dynamodb:UpdateItem");
-    jobQueue.grantSendMessages(this.function);
 
     this.rule = new Rule(this, "UploadCreatedRule", {
       eventPattern: {
