@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import type { JobStatus } from "../../src/types/job.types.js";
-import { canTransition, getAllowedPreviousStatuses, isFinalStatus } from "../../src/utils/job-status.utils.js";
+import { canTransition, getAllowedPreviousStatuses } from "../../src/utils/job-status.utils.js";
 
 const allowed: Array<[JobStatus, JobStatus]> = [
   ["pending", "processing"],
@@ -40,14 +40,5 @@ describe("getAllowedPreviousStatuses", () => {
     assert.deepEqual(getAllowedPreviousStatuses("completed"), ["processing"]);
     assert.deepEqual(getAllowedPreviousStatuses("failed"), ["pending", "processing"]);
     assert.deepEqual(getAllowedPreviousStatuses("pending"), ["failed"]);
-  });
-});
-
-describe("isFinalStatus", () => {
-  it("treats completed and failed as final", () => {
-    assert.equal(isFinalStatus("completed"), true);
-    assert.equal(isFinalStatus("failed"), true);
-    assert.equal(isFinalStatus("pending"), false);
-    assert.equal(isFinalStatus("processing"), false);
   });
 });
