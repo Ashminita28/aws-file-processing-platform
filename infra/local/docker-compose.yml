@@ -8,6 +8,10 @@ services:
       FLOCI_STORAGE_MODE: persistent
       FLOCI_STORAGE_PERSISTENT_PATH: /app/data
       FLOCI_SERVICES_CLOUDFORMATION_ALLOW_STUB_UNSUPPORTED_RESOURCE_TYPES: "false"
+      FLOCI_TLS_ENABLED: "true"
+      FLOCI_AUTH_VALIDATE_SIGNATURES: "true"
+      FLOCI_HOSTNAME: aws
+      FLOCI_SERVICES_IAM_ENFORCEMENT_ENABLED: "true"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - floci-data:/app/data
@@ -22,6 +26,48 @@ services:
       AWS_ACCESS_KEY_ID: test
       AWS_SECRET_ACCESS_KEY: test
       AWS_PAGER: ""
+
+  api:
+    build:
+      context: ../..
+      dockerfile: apps/api/Dockerfile
+    profiles: ["app"]
+    env_file: ../../.env
+    environment:
+      AWS_ENDPOINT_URL: http://aws:4566
+      # The browser cannot resolve "aws", so upload and download URLs are signed for localhost
+      S3_PRESIGN_ENDPOINT: http://localhost:4566
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    depends_on:
+      aws:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: ../..
+      dockerfile: apps/worker/Dockerfile
+    profiles: ["app"]
+    env_file: ../../.env
+    environment:
+      AWS_ENDPOINT_URL: http://aws:4566
+    stop_grace_period: 30s
+    depends_on:
+      aws:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ../..
+      dockerfile: apps/web/Dockerfile
+    profiles: ["app"]
+    ports: ["127.0.0.1:5173:8080"]
+    depends_on:
+      api:
+        condition: service_healthy
 
 volumes:
   floci-data:
