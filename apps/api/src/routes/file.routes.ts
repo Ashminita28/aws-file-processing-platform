@@ -20,4 +20,9 @@ export const fileRoutes: FastifyPluginAsync<FileRoutesOptions> = async (app, { f
     const { id } = jobIdParamsSchema.parse(request.params);
     return files.getDownload(id);
   });
+
+  app.post("/files/:id/retry", async (request, reply) => {
+    const { id } = jobIdParamsSchema.parse(request.params);
+    return reply.status(HTTP_STATUS.accepted).send(await files.retryJob(id));
+  });
 };

@@ -1,4 +1,4 @@
-import { JOB_STATUS, JobStatusConflictError, MAX_RECEIVE_COUNT, toOutputKey, type Job } from "@fpp/shared";
+import { FAILURE_STAGE, JOB_STATUS, JobStatusConflictError, MAX_RECEIVE_COUNT, toOutputKey, type Job } from "@fpp/shared";
 import { withJobId, type Logger } from "@fpp/shared/server";
 import { MESSAGE_OUTCOME } from "../constants/message.constants.js";
 import type { MessageOutcome, ReceivedMessage } from "../types/message.types.js";
@@ -32,7 +32,7 @@ export const createMessageHandler = ({ jobs, storage, logger }: MessageHandlerOp
 
   const markFailed = async (jobId: string, error: unknown, log: Logger): Promise<void> => {
     try {
-      await jobs.updateStatus(jobId, JOB_STATUS.failed, { errorReason: toErrorReason(error) });
+      await jobs.updateStatus(jobId, JOB_STATUS.failed, { errorReason: toErrorReason(error), failureStage: FAILURE_STAGE.processing });
       log.warn("Job marked failed after the last attempt");
     } catch (updateError) {
       log.error({ err: updateError }, "Could not mark job failed");

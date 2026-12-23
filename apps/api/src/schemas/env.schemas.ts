@@ -8,5 +8,6 @@ export const apiEnvSchema = awsEnvSchema.extend(logEnvSchema.shape).extend({
   UPLOADS_BUCKET: z.string().min(1),
   OUTPUTS_BUCKET: z.string().min(1),
   JOBS_TABLE: z.string().min(1),
+  JOB_QUEUE_URL: z.url(),
   S3_PRESIGN_ENDPOINT: z.url().optional(),
 });

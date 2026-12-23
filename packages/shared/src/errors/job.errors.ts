@@ -24,3 +24,13 @@ export class InvalidCursorError extends Error {
     this.name = "InvalidCursorError";
   }
 }
+
+export class JobNotRetryableError extends Error {
+  constructor(
+    readonly jobId: string,
+    readonly reason: string,
+  ) {
+    super(`Job ${jobId} cannot be retried: ${reason}`);
+    this.name = "JobNotRetryableError";
+  }
+}

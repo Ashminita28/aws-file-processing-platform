@@ -1,7 +1,15 @@
 import type { S3Client } from "@aws-sdk/client-s3";
-import type { Job, JobPage, JobRepository } from "@fpp/shared";
-import type { Logger } from "@fpp/shared/server";
-import type { CreateUploadBody, CreateUploadResponse, DownloadResponse, ListJobsQuery, PresignedRequest } from "./file.types.js";
+import type {
+  CreateUploadResponse,
+  DownloadResponse,
+  Job,
+  JobPage,
+  JobRepository,
+  JobResponse,
+  PresignedRequest,
+} from "@fpp/shared";
+import type { JobQueuePublisher, Logger } from "@fpp/shared/server";
+import type { CreateUploadBody, ListJobsQuery } from "./file.types.js";
 
 export interface StorageService {
   presignUpload(input: { key: string; contentType: string; size: number }): Promise<PresignedRequest>;
@@ -19,11 +27,13 @@ export interface FileService {
   getJob(jobId: string): Promise<Job>;
   listJobs(query: ListJobsQuery): Promise<JobPage>;
   getDownload(jobId: string): Promise<DownloadResponse>;
+  retryJob(jobId: string): Promise<JobResponse>;
 }
 
 export interface FileServiceOptions {
   jobs: JobRepository;
   storage: StorageService;
+  queue: JobQueuePublisher;
   logger: Logger;
 }
 

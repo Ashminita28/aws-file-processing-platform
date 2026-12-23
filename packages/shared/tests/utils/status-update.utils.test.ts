@@ -10,12 +10,17 @@ describe("buildStatusUpdate", () => {
     assert.equal(update.conditionExpression, "attribute_exists(#pk) AND #status IN (:from0)");
     assert.equal(update.values[":from0"], "processing");
     assert.match(update.updateExpression, /#outputKey = :outputKey/);
-    assert.match(update.updateExpression, /REMOVE #errorReason/);
+    assert.match(update.updateExpression, /REMOVE #errorReason, #failureStage/);
   });
 
   it("keeps the error reason when failing", () => {
     const update = buildStatusUpdate("failed", { errorReason: "broken file" }, NOW);
     assert.doesNotMatch(update.updateExpression, /REMOVE/);
     assert.equal(update.values[":errorReason"], "broken file");
+  });
+
+  it("stores the failure stage with the reason", () => {
+    const update = buildStatusUpdate("failed", { errorReason: "bad", failureStage: "validation" }, NOW);
+    assert.equal(update.values[":failureStage"], "validation");
   });
 });

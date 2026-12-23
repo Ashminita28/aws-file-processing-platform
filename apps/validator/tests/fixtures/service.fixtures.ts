@@ -1,6 +1,7 @@
 import type { Job, JobMessage, JobRepository, JobStatus, JobStatusChanges } from "@fpp/shared";
 import { createLogger } from "@fpp/shared/server";
-import type { QueueService, StorageService } from "../../src/types/service.types.js";
+import type { JobQueuePublisher } from "@fpp/shared/server";
+import type { StorageService } from "../../src/types/service.types.js";
 
 export const silentLogger = createLogger("validator-test", "silent");
 
@@ -22,6 +23,9 @@ export const createFakeJobRepository = (initial?: Job): FakeJobRepository => {
       job = { ...job, ...changes, status: to };
       return { ...job };
     },
+    startRetry: async () => {
+      throw new Error("not used");
+    },
   };
 };
 
@@ -36,7 +40,7 @@ export const createFakeStorage = (header: Uint8Array): StorageService & { reads:
   return storage;
 };
 
-export const createFakeQueue = (): QueueService & { sent: JobMessage[] } => {
+export const createFakeQueue = (): JobQueuePublisher & { sent: JobMessage[] } => {
   const sent: JobMessage[] = [];
   return {
     sent,

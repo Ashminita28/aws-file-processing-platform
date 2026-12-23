@@ -24,6 +24,9 @@ export const createFakeJobRepository = (initial?: Job): FakeJobRepository => {
       job = { ...job, ...changes, status: to };
       return { ...job };
     },
+    startRetry: async () => {
+      throw new Error("not used");
+    },
   };
 };
 

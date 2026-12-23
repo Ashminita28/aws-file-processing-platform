@@ -1,4 +1,4 @@
-import { JOB_STATUS, JobStatusConflictError, parseJobIdFromUploadKey, type Job } from "@fpp/shared";
+import { FAILURE_STAGE, JOB_STATUS, JobStatusConflictError, parseJobIdFromUploadKey, type Job } from "@fpp/shared";
 import { withJobId, type Logger } from "@fpp/shared/server";
 import { SIGNATURE_BYTES } from "../constants/file-signature.constants.js";
 import { VALIDATION_OUTCOME } from "../constants/validator.constants.js";
@@ -20,7 +20,7 @@ export const createUploadValidator = ({ jobs, storage, queue, logger }: UploadVa
 
   const reject = async (job: Job, reason: string, log: Logger): Promise<ValidationOutcome> => {
     try {
-      await jobs.updateStatus(job.jobId, JOB_STATUS.failed, { errorReason: reason });
+      await jobs.updateStatus(job.jobId, JOB_STATUS.failed, { errorReason: reason, failureStage: FAILURE_STAGE.validation });
     } catch (error) {
       if (!(error instanceof JobStatusConflictError)) throw error;
       log.info({ status: error.currentStatus }, "Job changed before it could be rejected");

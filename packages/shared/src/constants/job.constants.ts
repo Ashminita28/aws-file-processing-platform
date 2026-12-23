@@ -7,6 +7,11 @@ export const JOB_STATUS = {
   failed: "failed",
 } as const;
 
+export const FAILURE_STAGE = {
+  validation: "validation",
+  processing: "processing",
+} as const;
+
 export const FILE_KIND = {
   image: "image",
   pdf: "pdf",

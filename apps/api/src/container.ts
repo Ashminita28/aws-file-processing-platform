@@ -1,4 +1,11 @@
-import { createDynamoDocumentClient, createJobRepository, createLogger, createS3Client } from "@fpp/shared/server";
+import {
+  createDynamoDocumentClient,
+  createJobQueuePublisher,
+  createJobRepository,
+  createLogger,
+  createS3Client,
+  createSqsClient,
+} from "@fpp/shared/server";
 import { SERVICE_NAME } from "./constants/http.constants.js";
 import type { ApiEnv } from "./types/env.types.js";
 import type { AppServices } from "./types/service.types.js";
@@ -16,5 +23,7 @@ export const createServices = (env: ApiEnv): AppServices => {
     outputsBucket: env.OUTPUTS_BUCKET,
   });
 
-  return { logger, files: createFileService({ jobs, storage, logger }) };
+  const queue = createJobQueuePublisher({ client: createSqsClient(aws), queueUrl: env.JOB_QUEUE_URL });
+
+  return { logger, files: createFileService({ jobs, storage, queue, logger }) };
 };

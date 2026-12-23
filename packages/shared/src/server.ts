@@ -4,3 +4,4 @@ export * from "./services/index.js";
 export * from "./utils/env.utils.js";
 export type * from "./types/aws.types.js";
 export type * from "./types/logger.types.js";
+export type * from "./types/job-queue.types.js";

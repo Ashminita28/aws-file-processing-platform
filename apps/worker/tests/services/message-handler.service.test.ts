@@ -62,6 +62,7 @@ describe("message handler", () => {
     assert.equal(await handler.handle(buildMessage({ receiveCount: 3 })), "failed");
     assert.equal(jobs.current()?.status, "failed");
     assert.equal(jobs.current()?.errorReason, "boom");
+    assert.equal(jobs.current()?.failureStage, "processing");
   });
 
   it("reports an invalid message as failed so it reaches the dead-letter queue", async () => {

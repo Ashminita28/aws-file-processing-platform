@@ -30,6 +30,7 @@ describe("upload validator", () => {
     assert.equal(queue.sent.length, 0);
     assert.equal(jobs.current()?.status, "failed");
     assert.equal(jobs.current()?.errorReason, "File content is not a valid image/png file");
+    assert.equal(jobs.current()?.failureStage, "validation");
   });
 
   it("rejects a size mismatch without reading the file", async () => {

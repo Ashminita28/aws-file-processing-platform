@@ -1,6 +1,6 @@
 import type { FastifyError } from "fastify";
 import { ZodError } from "zod";
-import { InvalidCursorError, JobNotFoundError, JobStatusConflictError } from "@fpp/shared";
+import { InvalidCursorError, JobNotFoundError, JobNotRetryableError, JobStatusConflictError } from "@fpp/shared";
 import { ERROR_CODE, HTTP_STATUS } from "../constants/error.constants.js";
 import { HttpError } from "../errors/http.errors.js";
 import type { ErrorResponse } from "../types/error.types.js";
@@ -18,6 +18,7 @@ export const toErrorResponse = (error: unknown): ErrorResponse | undefined => {
   if (error instanceof HttpError) return respond(error.statusCode, error.code, error.message);
   if (error instanceof JobNotFoundError) return respond(HTTP_STATUS.notFound, ERROR_CODE.jobNotFound, error.message);
   if (error instanceof JobStatusConflictError) return respond(HTTP_STATUS.conflict, ERROR_CODE.invalidStatus, error.message);
+  if (error instanceof JobNotRetryableError) return respond(HTTP_STATUS.conflict, ERROR_CODE.notRetryable, error.message);
   if (error instanceof InvalidCursorError) return respond(HTTP_STATUS.badRequest, ERROR_CODE.invalidCursor, error.message);
 
   const { statusCode, code, message } = error as FastifyError;

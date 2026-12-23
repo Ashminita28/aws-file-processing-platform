@@ -1,5 +1,5 @@
 import { JOB_STATUS } from "../constants/job.constants.js";
-import { JOBS_TABLE } from "../constants/jobs-table.constants.js";
+import { FAILURE_FIELDS, JOBS_TABLE } from "../constants/jobs-table.constants.js";
 import type { JobStatus, JobStatusChanges } from "../types/job.types.js";
 import type { StatusUpdateExpression } from "../types/jobs-table.types.js";
 import { getAllowedPreviousStatuses } from "./job-status.utils.js";
@@ -22,10 +22,12 @@ export const buildStatusUpdate = (to: JobStatus, changes: JobStatusChanges, now:
     sets.push(`#${field} = :${field}`);
   }
 
-  
-  if (to !== JOB_STATUS.failed && changes.errorReason === undefined) {
-    names["#errorReason"] = "errorReason";
-    removes.push("#errorReason");
+  if (to !== JOB_STATUS.failed) {
+    for (const field of FAILURE_FIELDS) {
+      if (changes[field] !== undefined) continue;
+      names[`#${field}`] = field;
+      removes.push(`#${field}`);
+    }
   }
 
   const fromValues = previous.map((_, index) => `:from${index}`).join(", ");

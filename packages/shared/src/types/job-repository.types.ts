@@ -10,4 +10,5 @@ export interface JobRepository {
   get(jobId: string): Promise<Job | undefined>;
   listRecent(options: ListJobsOptions): Promise<JobPage>;
   updateStatus(jobId: string, to: JobStatus, changes?: JobStatusChanges): Promise<Job>;
+  startRetry(jobId: string): Promise<Job>;
 }
