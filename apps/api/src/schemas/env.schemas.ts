@@ -10,4 +10,6 @@ export const apiEnvSchema = awsEnvSchema.extend(logEnvSchema.shape).extend({
   JOBS_TABLE: z.string().min(1),
   JOB_QUEUE_URL: z.url(),
   S3_PRESIGN_ENDPOINT: z.url().optional(),
+  // Set behind CloudFront: /api requests without the matching header are rejected
+  ORIGIN_VERIFY_SECRET: z.string().min(16).optional(),
 });

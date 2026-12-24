@@ -6,15 +6,15 @@ import {
   PRIVATE_BUCKET_PROPS,
   UPLOAD_CORS_ALLOWED_HEADERS,
   UPLOAD_CORS_EXPOSED_HEADERS,
-  UPLOAD_CORS_ORIGINS,
 } from "../constants/storage.constants.js";
+import type { FileBucketsProps } from "../types/data.types.js";
 import { toExpiryLifecycleRule } from "../utils/lifecycle.utils.js";
 
 export class FileBuckets extends Construct {
   readonly uploads: Bucket;
   readonly outputs: Bucket;
 
-  constructor(scope: Construct, id: string) {
+  constructor(scope: Construct, id: string, { uploadOrigins }: FileBucketsProps) {
     super(scope, id);
 
     this.uploads = new Bucket(this, "Uploads", {
@@ -23,7 +23,7 @@ export class FileBuckets extends Construct {
       cors: [
         {
           allowedMethods: [HttpMethods.PUT],
-          allowedOrigins: UPLOAD_CORS_ORIGINS,
+          allowedOrigins: uploadOrigins,
           allowedHeaders: UPLOAD_CORS_ALLOWED_HEADERS,
           exposedHeaders: UPLOAD_CORS_EXPOSED_HEADERS,
           maxAge: CORS_MAX_AGE_SECONDS,

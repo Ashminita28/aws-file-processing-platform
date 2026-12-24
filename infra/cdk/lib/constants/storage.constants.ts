@@ -2,7 +2,8 @@ import { Duration, RemovalPolicy } from "aws-cdk-lib";
 import { BlockPublicAccess, BucketEncryption, type BucketProps } from "aws-cdk-lib/aws-s3";
 import { FILE_RETENTION_DAYS } from "@fpp/shared";
 
-export const UPLOAD_CORS_ORIGINS = ["http://localhost:5173"];
+
+export const LOCAL_UPLOAD_ORIGINS = ["http://localhost:5173"];
 
 export const UPLOAD_CORS_ALLOWED_HEADERS = ["content-type"];
 

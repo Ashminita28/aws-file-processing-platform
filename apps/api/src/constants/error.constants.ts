@@ -7,6 +7,7 @@ export const ERROR_CODE = {
   outputNotReady: "OUTPUT_NOT_READY",
   notRetryable: "NOT_RETRYABLE",
   queueUnavailable: "QUEUE_UNAVAILABLE",
+  originForbidden: "ORIGIN_FORBIDDEN",
   internal: "INTERNAL_ERROR",
 } as const;
 
@@ -15,6 +16,7 @@ export const HTTP_STATUS = {
   created: 201,
   accepted: 202,
   badRequest: 400,
+  forbidden: 403,
   notFound: 404,
   conflict: 409,
   internalError: 500,

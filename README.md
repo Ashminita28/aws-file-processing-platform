@@ -15,6 +15,12 @@ npm run local:up        # start Floci
 npm run cdk:bootstrap   # once per fresh Floci volume
 npm run cdk -- deploy --all
 npm run env:sync        # copy bucket, table and queue names into .env (after every deploy)
+npm run images:push     # build the API and worker images and push them to ECR, tagged with the commit SHA
+npm run cdk -- deploy FppServiceStack   # ECS API and worker behind the load balancer: http://127.0.0.1:4580/health
+npm run cdk -- deploy FppWebStack       # CloudFront and the web bucket
+npm run web:publish     # upload the dashboard (Floci); then set SITE_ORIGIN in .env and deploy FppDataStack again
+npm run cdk -- deploy FppMonitoringStack   # DLQ and Lambda error alarms
+npm run trace -- <jobId>   # every log line for one job, from the API, validator and worker
 npm run app:up          # API, worker and dashboard in Docker: http://localhost:5173
 npm run app:down        # stop them
 npm test                # unit tests
