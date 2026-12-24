@@ -4,6 +4,7 @@ import type { Bucket } from "aws-cdk-lib/aws-s3";
 import type { Queue } from "aws-cdk-lib/aws-sqs";
 import type { Construct } from "constructs";
 import { OUTPUT_NAMES } from "../constants/stack.constants.js";
+import { getUploadOrigins } from "../utils/upload-origins.utils.js";
 import { FileBuckets } from "../constructs/file-buckets.construct.js";
 import { JobQueue } from "../constructs/job-queue.construct.js";
 import { JobsTable } from "../constructs/jobs-table.construct.js";
@@ -18,7 +19,7 @@ export class DataStack extends Stack {
   constructor(scope: Construct, id: string, props: StackProps) {
     super(scope, id, props);
 
-    const buckets = new FileBuckets(this, "FileBuckets");
+    const buckets = new FileBuckets(this, "FileBuckets", { uploadOrigins: getUploadOrigins(this.node) });
     this.uploadsBucket = buckets.uploads;
     this.outputsBucket = buckets.outputs;
     this.jobsTable = new JobsTable(this, "JobsTable").table;

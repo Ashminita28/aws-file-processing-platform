@@ -51,3 +51,17 @@ describe("DataStack", () => {
     template.allResources("AWS::SQS::Queue", { DeletionPolicy: "Delete" });
   });
 });
+
+describe("DataStack upload CORS", () => {
+  it("adds the site's address to the allowed upload origins", () => {
+    const app = new App({ context: { siteOrigin: "https://d111111abcdef8.cloudfront.net" } });
+    Template.fromStack(new DataStack(app, "SiteDataStack", { env: { account: "000000000000", region: "us-east-1" } }))
+      .hasResourceProperties("AWS::S3::Bucket", {
+        CorsConfiguration: {
+          CorsRules: [
+            Match.objectLike({ AllowedOrigins: ["http://localhost:5173", "https://d111111abcdef8.cloudfront.net"] }),
+          ],
+        },
+      });
+  });
+});

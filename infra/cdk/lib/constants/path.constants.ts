@@ -11,3 +11,7 @@ export const VALIDATOR_ENTRY = fileURLToPath(new URL("../../../../apps/validator
 export const API_DOCKERFILE = fileURLToPath(new URL("../../../../apps/api/Dockerfile", import.meta.url));
 
 export const WORKER_DOCKERFILE = fileURLToPath(new URL("../../../../apps/worker/Dockerfile", import.meta.url));
+
+export const WEB_APP_DIR = fileURLToPath(new URL("../../../../apps/web", import.meta.url));
+
+export const WEB_BUILD_DIR = fileURLToPath(new URL("../../../../apps/web/dist", import.meta.url));

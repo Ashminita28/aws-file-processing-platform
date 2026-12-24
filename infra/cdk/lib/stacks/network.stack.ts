@@ -1,10 +1,8 @@
 import { CfnOutput, Stack } from "aws-cdk-lib";
 import type { SecurityGroup, Vpc } from "aws-cdk-lib/aws-ec2";
 import type { Construct } from "constructs";
-import {
-  CLOUDFRONT_PREFIX_LIST_CONTEXT_KEY,
-  DEFAULT_CLOUDFRONT_PREFIX_LIST_ID,
-} from "../constants/network.constants.js";
+import { CONTEXT_KEYS } from "../constants/context.constants.js";
+import { DEFAULT_CLOUDFRONT_PREFIX_LIST_ID } from "../constants/network.constants.js";
 import { OUTPUT_NAMES } from "../constants/stack.constants.js";
 import { EndpointSecurityGroup } from "../constructs/endpoint-security-group.construct.js";
 import { PrivateNetwork } from "../constructs/private-network.construct.js";
@@ -28,7 +26,7 @@ export class NetworkStack extends Stack {
       vpc: this.vpc,
       cloudFrontPrefixListId: getStringContext(
         this.node,
-        CLOUDFRONT_PREFIX_LIST_CONTEXT_KEY,
+        CONTEXT_KEYS.cloudFrontPrefixListId,
         DEFAULT_CLOUDFRONT_PREFIX_LIST_ID,
       ),
     });

@@ -62,13 +62,13 @@ describe("NetworkStack", () => {
     }
   });
 
-  it("lets only CloudFront reach the load balancer on 80 and 443", () => {
-    const rules = rulesFor(albSg);
-    assert.deepEqual(rules.map((rule) => rule.Properties?.FromPort).sort(), [443, 80]);
-    for (const rule of rules) {
-      assert.equal(rule.Properties?.SourcePrefixListId, "pl-3b927c52");
-      assert.equal(rule.Properties?.CidrIp, undefined);
-    }
+  it("lets only CloudFront reach the load balancer, on port 80 only", () => {
+    const [rule, ...others] = rulesFor(albSg);
+    assert.ok(rule);
+    assert.deepEqual(others, []);
+    assert.equal(rule.Properties?.FromPort, 80);
+    assert.equal(rule.Properties?.SourcePrefixListId, "pl-3b927c52");
+    assert.equal(rule.Properties?.CidrIp, undefined);
   });
 
   it("lets only the load balancer reach API tasks, on the container port", () => {

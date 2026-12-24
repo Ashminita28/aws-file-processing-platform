@@ -23,6 +23,8 @@
     "cdk:bootstrap": "npm run bootstrap --workspace @fpp/cdk",
     "env:sync": "npm run env:sync --workspace @fpp/cdk",
     "images:push": "npm run images:push --workspace @fpp/cdk",
+    "web:publish": "npm run web:publish --workspace @fpp/cdk",
+    "trace": "npm run trace --workspace @fpp/cdk --",
     "dev:api": "npm run dev --workspace @fpp/api",
     "dev:worker": "npm run dev --workspace @fpp/worker",
     "dev:web": "npm run dev --workspace @fpp/web",

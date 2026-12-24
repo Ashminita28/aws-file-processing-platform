@@ -11,6 +11,9 @@ export const HTTP_PORT = 80;
 
 export const HTTPS_PORT = 443;
 
+
+export const ALB_LISTENER_PORT = HTTP_PORT;
+
 export const API_CONTAINER_PORT = 3000;
 
 
