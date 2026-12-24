@@ -40,4 +40,5 @@ export interface FileServiceOptions {
 export interface AppServices {
   logger: Logger;
   files: FileService;
+  originVerifySecret?: string;
 }

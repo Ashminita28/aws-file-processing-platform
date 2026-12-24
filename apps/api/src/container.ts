@@ -25,5 +25,9 @@ export const createServices = (env: ApiEnv): AppServices => {
 
   const queue = createJobQueuePublisher({ client: createSqsClient(aws), queueUrl: env.JOB_QUEUE_URL });
 
-  return { logger, files: createFileService({ jobs, storage, queue, logger }) };
+  return {
+    logger,
+    files: createFileService({ jobs, storage, queue, logger }),
+    originVerifySecret: env.ORIGIN_VERIFY_SECRET,
+  };
 };
