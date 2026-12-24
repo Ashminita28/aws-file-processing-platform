@@ -8,3 +8,9 @@ export const STATUS_LABELS: Readonly<Record<JobStatus, string>> = {
 };
 
 export const UNFINISHED_STATUSES: readonly JobStatus[] = [JOB_STATUS.pending, JOB_STATUS.processing];
+
+export const SUMMARY_STATUSES: readonly JobStatus[] = [
+  JOB_STATUS.processing,
+  JOB_STATUS.completed,
+  JOB_STATUS.failed,
+];

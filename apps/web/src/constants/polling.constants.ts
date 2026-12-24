@@ -1,1 +1,3 @@
 export const POLL_INTERVAL_MS = 2500;
+
+export const RELATIVE_TIME_REFRESH_MS = 30_000;
